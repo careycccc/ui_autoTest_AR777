@@ -421,17 +421,28 @@ export class AuthHelper {
             });
 
             await this.t.switchToPage('登录页', {
-                waitForSelector: '[data-testid="login-tab-mobile"]',
+                waitForSelector: '[data-testid="login-form"]',
                 waitTime: 500,
                 collectPreviousPage: true
             });
 
             await this.t.step('验证登录页', async () => {
-                await this.t.assert.textEquals(
-                    '[data-testid="login-tab-mobile"]',
-                    'Phone number',
-                    '登录页验证失败'
-                );
+                // 新版登录页已无 Tab 切换结构（默认即密码登录表单），
+                // 验证改为等待账号输入框出现，而非已废弃的 login-tab-mobile。
+                await this.page.locator('[data-testid="form-input-userName"]')
+                    .waitFor({ state: 'visible', timeout: 15000 })
+                    .catch(() => {
+                        console.log('      ⚠️ 登录页账号输入框等待超时（15s），仍尝试验证');
+                    });
+
+                const visible = await this.page
+                    .locator('[data-testid="form-input-userName"]')
+                    .isVisible()
+                    .catch(() => false);
+
+                if (!visible) {
+                    throw new Error('登录页验证失败：未找到账号输入框 form-input-userName');
+                }
             });
 
             const success = await this.performLogin(phone, areaCode, password);
@@ -440,11 +451,16 @@ export class AuthHelper {
                 this.isLoggedIn = true;
                 console.log('\n      🎉 登录成功');
 
-                console.log('      ⏳ 等待首页弹窗加载...');
-                await this.safeWait(3000);
+                // skipPostPopups：登录后不处理首页弹窗（供「直接跳转游戏页」类任务使用）
+                if (options.skipPostPopups) {
+                    console.log('      ⏭️ 已跳过首页弹窗处理（skipPostPopups）');
+                } else {
+                    console.log('      ⏳ 等待首页弹窗加载...');
+                    await this.safeWait(3000);
 
-                await this.handlePostLoginPopups();
-                console.log('      ✅ 弹窗已全部处理，首页已就绪');
+                    await this.handlePostLoginPopups();
+                    console.log('      ✅ 弹窗已全部处理，首页已就绪');
+                }
             }
 
             return success;

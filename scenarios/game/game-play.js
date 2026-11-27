@@ -413,7 +413,7 @@ export async function waitForGameLoaded(page, options = {}) {
  * 探测游戏 iframe 内部状态
  * Playwright 的 frame API 不受同源策略限制，可直接读跨域 iframe
  */
-async function inspectGameFrame(page) {
+export async function inspectGameFrame(page) {
     const empty = { accessible: false, canvasCount: 0, bodyHTMLLen: 0, canvasSizes: [], bodyText: '' };
 
     // 游戏页可能是嵌套 iframe（外层容器 + 内层游戏），canvas 在内层。
@@ -886,6 +886,10 @@ export async function playGameByName(page, gameName, options = {}) {
 
     const backResult = await goBackFromGame(page);
     record.returned = backResult.success;
+
+    // 退出游戏后给服务端释放会话的冷却时间，
+    // 避免同厂商连续加载时（如 FortuneFlow → ballonix）服务端拒绝新连接
+    await page.waitForTimeout(3000);
 
     return record;
 }

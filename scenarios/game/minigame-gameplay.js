@@ -27,6 +27,48 @@ export function randomInt(min, max) {
 }
 
 /**
+ * 解析页面上的金额文本
+ *
+ * 余额大到一定程度时游戏会用缩写显示（实测 FortuneFlow 出现过 "22.13K"），
+ * 原先的 /^\d+(\.\d+)?$/ 完全不匹配 → 读成 null → 误判「余额读取失败」；
+ * 而 ballonix 用的 /^(\d+(?:\.\d+)?)/ 没有结尾锚定，会把 "22.13K" 截成 22.13，
+ * 余额被低估上千倍 → 误判「余额不足」。两种误判都由此函数统一消除。
+ *
+ * 支持：货币符号前缀、千分位逗号、K/M/B 后缀（大小写均可）。
+ *
+ * 注意：缩写本身有精度损失（22.13K 可能对应 22125~22134），
+ * 因此调用方计算投注额时一律向下取整，避免超出真实余额。
+ *
+ * @param {string|null} text
+ * @returns {number|null} 解析失败返回 null
+ */
+export function parseAmountText(text) {
+    if (text == null) return null;
+
+    const cleaned = String(text).trim().replace(/[₹$¥€,\s]/g, '');
+    const m = cleaned.match(/^(\d+(?:\.\d+)?)([KMB])?$/i);
+    if (!m) return null;
+
+    const n = parseFloat(m[1]);
+    if (!Number.isFinite(n)) return null;
+
+    const unit = (m[2] || '').toUpperCase();
+    if (unit === 'K') return n * 1e3;
+    if (unit === 'M') return n * 1e6;
+    if (unit === 'B') return n * 1e9;
+    return n;
+}
+
+/** 从候选文本里挑出第一个能解析成金额的值 */
+function firstAmount(candidates) {
+    for (const c of candidates || []) {
+        const n = parseAmountText(c);
+        if (n !== null) return n;
+    }
+    return null;
+}
+
+/**
  * 关闭平台 OK 确认弹窗
  * 动态导入以避免与 game-play.js 形成静态循环依赖
  */
@@ -57,16 +99,30 @@ async function findGameFrame(page, probeSelector) {
 // FortuneFlow
 // ============================================================
 
-/** 读取 FortuneFlow 的余额：唯一文本为纯数字的 button */
+/**
+ * 读取 FortuneFlow 的余额
+ *
+ * evaluate 只负责按优先级收集候选文本，解析交给 Node 侧的 parseAmountText ——
+ * 这样金额格式（K 缩写、千分位、货币符号）的处理只有一份实现，且可独立验证。
+ */
 async function readFortuneFlowBalance(frame) {
-    return await frame.evaluate(() => {
-        const btns = Array.from(document.querySelectorAll('button'));
-        for (const b of btns) {
-            const t = (b.textContent || '').trim();
-            if (/^\d+(\.\d+)?$/.test(t)) return parseFloat(t);
-        }
-        return null;
-    }).catch(() => null);
+    const candidates = await frame.evaluate(() => {
+        const out = [];
+
+        // 优先：余额所在的特定 span
+        const span = document.querySelector('span.truncate.text-left, span.flex-1.truncate');
+        if (span) out.push((span.textContent || '').trim());
+
+        // 兜底：按顺序收集短文本的 button / span
+        document.querySelectorAll('button, span').forEach(el => {
+            const t = (el.textContent || '').trim();
+            if (t && t.length <= 15) out.push(t);
+        });
+
+        return out;
+    }).catch(() => []);
+
+    return firstAmount(candidates);
 }
 
 /** FortuneFlow 保留金额：始终不动用，留给后续游戏当本金 */
@@ -202,26 +258,49 @@ export async function playFortuneFlow(page, options = {}) {
 // ballonix
 // ============================================================
 
-/** 读取 ballonix 余额：文本为 BALANCE 的元素邻近的数字 */
+/**
+ * 读取 ballonix 余额
+ *
+ * 同 FortuneFlow：evaluate 只收集候选文本，解析统一交给 parseAmountText。
+ * 原实现用的 /^(\d+(?:\.\d+)?)/ 缺少结尾锚定，会把 "22.13K" 截成 22.13。
+ */
 async function readBallonixBalance(frame) {
-    return await frame.evaluate(() => {
-        const all = Array.from(document.querySelectorAll('*'));
+    const candidates = await frame.evaluate(() => {
+        const out = [];
 
-        for (const el of all) {
-            if (el.children.length > 0) continue;
-            if ((el.textContent || '').trim().toUpperCase() !== 'BALANCE') continue;
+        // 优先：带货币图标的数值容器
+        document.querySelectorAll('div[class*="Value-"]').forEach(div => {
+            const span = div.querySelector('span');
+            if (span) out.push((span.textContent || '').trim());
+        });
 
-            // BALANCE 标签与数值通常是相邻节点，向上找 3 层容器提取数字
+        // 其次：货币图标紧邻的 span
+        document.querySelectorAll('img[alt="INR"], img[src*="curreny"]').forEach(img => {
+            const sib = img.nextElementSibling;
+            if (sib && sib.tagName === 'SPAN') out.push((sib.textContent || '').trim());
+        });
+
+        // 兜底：BALANCE 标签邻近的文本
+        Array.from(document.querySelectorAll('*')).forEach(el => {
+            if (el.children.length > 0) return;
+            if ((el.textContent || '').trim().toUpperCase() !== 'BALANCE') return;
+
             let p = el.parentElement;
             for (let i = 0; i < 3 && p; i++) {
-                const text = (p.innerText || '').replace(/BALANCE/i, '');
-                const m = text.match(/(\d+(?:\.\d+)?)/);
-                if (m) return parseFloat(m[1]);
+                const text = (p.innerText || '').replace(/BALANCE/i, '').trim();
+                // 逐行拆开，避免把整块文本当成一个金额
+                text.split(/[\n|]/).forEach(part => {
+                    const t = part.trim();
+                    if (t) out.push(t);
+                });
                 p = p.parentElement;
             }
-        }
-        return null;
-    }).catch(() => null);
+        });
+
+        return out;
+    }).catch(() => []);
+
+    return firstAmount(candidates);
 }
 
 /** 读取 ballonix 当前投注额 */

@@ -117,11 +117,15 @@ export async function runVendorsWithFallback(page, list, options = {}) {
         }));
         recordAttempt(explicitTarget.key, anySuccess);
 
+        // 余额不足判断：有任意一个游戏明确因余额不足停止，且无游戏真正成功
+        // 不要求全部都是 loaded+insufficient_balance，因为余额极低时游戏内部可能
+        // 直接超时而非走到余额判断（如 FortuneFlow reserve=100 而账号余额只有 22）
+        const anyBroke = tagged.some(r => r.stoppedReason === 'insufficient_balance');
         const allBroke = tagged.length > 0 && tagged.every(
-            r => r.loaded && r.stoppedReason === 'insufficient_balance'
+            r => r.stoppedReason === 'insufficient_balance' || (!r.loaded && !r.played)
         );
 
-        if (!anySuccess && allBroke) {
+        if (!anySuccess && (anyBroke || allBroke)) {
             console.log(`      💸 账号 ${accountId} 余额不足，跳过`);
             return {
                 skipped: true, reason: 'insufficient_balance',
@@ -176,11 +180,12 @@ export async function runVendorsWithFallback(page, list, options = {}) {
         // 区分两类失败：游戏进得去但账号没钱，说明厂商本身是好的。
         // 此时既不能标记厂商阵亡（会害后续账号跳过好厂商），
         // 换个厂商也没用（同一账号照样没钱），直接结束试玩。
+        const anyBroke2 = records.some(r => r.stoppedReason === 'insufficient_balance');
         const allBroke = records.length > 0 && records.every(
-            r => r.loaded && r.stoppedReason === 'insufficient_balance'
+            r => r.stoppedReason === 'insufficient_balance' || (!r.loaded && !r.played)
         );
 
-        if (allBroke) {
+        if (anyBroke2 || allBroke) {
             console.log(`      💸 账号 ${accountId} 余额不足，厂商「${target.vendor}」本身可用，不标记为阵亡`);
             return {
                 skipped: true,

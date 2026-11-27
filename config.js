@@ -161,6 +161,17 @@ export default {
       hasTouch: false
     },
 
+    // iPhone 17 Pro Max（6.9"，逻辑分辨率 440x956）
+    // 用于三方游戏批量进入测试，固定窗口尺寸便于截图对照
+    iphone17promax: {
+      name: 'iPhone 17 Pro Max',
+      viewport: { width: 440, height: 956 },
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true
+    },
+
     samsungS22: {
       name: 'Samsung Galaxy S22',
       viewport: { width: 360, height: 780 },

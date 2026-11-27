@@ -13,6 +13,7 @@
  * 【多账号并发】账号取自 data/1.txt
  *   node src/concurrent.js slots MINI --concurrency=2
  *   node src/concurrent.js slots MINI --concurrency=2 --limit=2    只跑前 2 个账号
+ *   node concurrent.js slots MINI --concurrency=2 --limit=2    只跑前 2 个账号
  *   node src/concurrent.js slots MINI --concurrency=2 --headed     有头模式
  *
  * 【npm 脚本】
@@ -77,10 +78,15 @@ const CLI_ARGS = readGameArgsFromEnv();
 const EXPLICIT_TARGET = CLI_ARGS.hasTarget ? buildTarget(CLI_ARGS) : null;
 
 /**
- * 单个游戏等待画面显示的上限，默认 1 分钟。
+ * 单个游戏等待画面显示的上限，默认 3 分钟。
+ *
+ * 不能压到 1 分钟：实测 ballonix 单账号就要 26~30 秒才渲染出 canvas，
+ * 期间页面一直停在 "Loading..."；2 并发时资源竞争会超过 60 秒，
+ * 于是明明能加载的游戏被误判成「超时未显示」。
+ *
  * 调试时可缩短：GAME_LOAD_TIMEOUT=30000 node src/index.js
  */
-const GAME_LOAD_TIMEOUT = parseInt(process.env.GAME_LOAD_TIMEOUT || String(1 * 60 * 1000), 10);
+const GAME_LOAD_TIMEOUT = parseInt(process.env.GAME_LOAD_TIMEOUT || String(3 * 60 * 1000), 10);
 
 /** 每个账号本次试玩的轮数：3~5 随机 */
 const ROUNDS = randomInt(3, 5);

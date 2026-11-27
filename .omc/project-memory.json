@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1787119623803,
+  "lastScanned": 1795756566971,
   "projectRoot": "D:\\project\\ui_autoTest_AR777",
   "techStack": {
     "languages": [
@@ -77,7 +77,7 @@
       "path": "configs",
       "purpose": null,
       "fileCount": 4,
-      "lastAccessed": 1787119623752,
+      "lastAccessed": 1795756566924,
       "keyFiles": [
         "brand-3002.yaml",
         "brand-3003.yaml",
@@ -89,7 +89,7 @@
       "path": "core",
       "purpose": null,
       "fileCount": 4,
-      "lastAccessed": 1787119623760,
+      "lastAccessed": 1795756566931,
       "keyFiles": [
         "config-loader.js",
         "element-loader.js",
@@ -101,7 +101,7 @@
       "path": "data",
       "purpose": "Data files",
       "fileCount": 1,
-      "lastAccessed": 1787119623760,
+      "lastAccessed": 1795756566931,
       "keyFiles": [
         "1.txt"
       ]
@@ -110,7 +110,7 @@
       "path": "docs",
       "purpose": "Documentation",
       "fileCount": 10,
-      "lastAccessed": 1787119623761,
+      "lastAccessed": 1795756566932,
       "keyFiles": [
         "activity-pool-guide.md",
         "ACTIVITY_SYSTEM_SUMMARY.md",
@@ -123,21 +123,21 @@
       "path": "elements",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1787119623761,
+      "lastAccessed": 1795756566932,
       "keyFiles": []
     },
     "reports": {
       "path": "reports",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1787119623762,
+      "lastAccessed": 1795756566932,
       "keyFiles": []
     },
     "scenarios": {
       "path": "scenarios",
       "purpose": null,
       "fileCount": 2,
-      "lastAccessed": 1787119623762,
+      "lastAccessed": 1795756566933,
       "keyFiles": [
         "index.js",
         "utils.js"
@@ -147,7 +147,7 @@
       "path": "src",
       "purpose": "Source code",
       "fileCount": 2,
-      "lastAccessed": 1787119623762,
+      "lastAccessed": 1795756566933,
       "keyFiles": [
         "concurrent.js",
         "index.js"
@@ -156,8 +156,8 @@
     "tests": {
       "path": "tests",
       "purpose": "Test files",
-      "fileCount": 8,
-      "lastAccessed": 1787119623763,
+      "fileCount": 9,
+      "lastAccessed": 1795756566933,
       "keyFiles": [
         "arr777.test.js",
         "example.test.js",
@@ -170,7 +170,7 @@
       "path": "src\\api",
       "purpose": "API routes",
       "fileCount": 3,
-      "lastAccessed": 1787119623764,
+      "lastAccessed": 1795756566935,
       "keyFiles": [
         "adminlogin.test.js",
         "handlerPay.test.js",
@@ -181,7 +181,7 @@
       "path": "src\\utils",
       "purpose": "Utility functions",
       "fileCount": 14,
-      "lastAccessed": 1787119623765,
+      "lastAccessed": 1795756566935,
       "keyFiles": [
         "account-loader.js",
         "ApiAnalyzer.js",
@@ -189,6 +189,271 @@
       ]
     }
   },
-  "hotPaths": [],
+  "hotPaths": [
+    {
+      "path": "scenarios/game/vendor-batch-entry.js",
+      "accessCount": 40,
+      "lastAccessed": 1795782478502,
+      "type": "file"
+    },
+    {
+      "path": "tests/vendor-batch-test.test.js",
+      "accessCount": 10,
+      "lastAccessed": 1795782467195,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/auth.js",
+      "accessCount": 8,
+      "lastAccessed": 1795782273968,
+      "type": "file"
+    },
+    {
+      "path": "scenarios/game/game-play.js",
+      "accessCount": 5,
+      "lastAccessed": 1795782083084,
+      "type": "file"
+    },
+    {
+      "path": "src/vendor-batch-test-concurrent.js",
+      "accessCount": 4,
+      "lastAccessed": 1795763638322,
+      "type": "file"
+    },
+    {
+      "path": "config.js",
+      "accessCount": 4,
+      "lastAccessed": 1795783081106,
+      "type": "file"
+    },
+    {
+      "path": "src/index.js",
+      "accessCount": 3,
+      "lastAccessed": 1795759263813,
+      "type": "file"
+    },
+    {
+      "path": "tests/_probe-scroll-load.test.js",
+      "accessCount": 3,
+      "lastAccessed": 1795759984739,
+      "type": "file"
+    },
+    {
+      "path": "src/vendor-batch-test.js",
+      "accessCount": 3,
+      "lastAccessed": 1795761163906,
+      "type": "file"
+    },
+    {
+      "path": "tests/_probe-vendor-games.test.js",
+      "accessCount": 2,
+      "lastAccessed": 1795758237192,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 2,
+      "lastAccessed": 1795758814970,
+      "type": "directory"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bz261rbix.output",
+      "accessCount": 2,
+      "lastAccessed": 1795760524030,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bm7d5bsbr.output",
+      "accessCount": 2,
+      "lastAccessed": 1795761649024,
+      "type": "file"
+    },
+    {
+      "path": "_probe-runner-temp.js",
+      "accessCount": 2,
+      "lastAccessed": 1795761902999,
+      "type": "file"
+    },
+    {
+      "path": "tests/_probe-category-vendor.test.js",
+      "accessCount": 2,
+      "lastAccessed": 1795762070034,
+      "type": "file"
+    },
+    {
+      "path": "_probe-scroll-temp.js",
+      "accessCount": 2,
+      "lastAccessed": 1795770629294,
+      "type": "file"
+    },
+    {
+      "path": "_probe-scroll-verify.js",
+      "accessCount": 2,
+      "lastAccessed": 1795770984924,
+      "type": "file"
+    },
+    {
+      "path": "_probe-session-expired.js",
+      "accessCount": 2,
+      "lastAccessed": 1795783083943,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bmvt9dp9s.output",
+      "accessCount": 1,
+      "lastAccessed": 1795758372108,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/ba9i33xpm.output",
+      "accessCount": 1,
+      "lastAccessed": 1795758471330,
+      "type": "file"
+    },
+    {
+      "path": "src/api/smss.test.js",
+      "accessCount": 1,
+      "lastAccessed": 1795758800868,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/.claude/projects/D--project-ui-autoTest-AR777/memory/feedback_element_not_found_debugging.md",
+      "accessCount": 1,
+      "lastAccessed": 1795758917465,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/.claude/projects/D--project-ui-autoTest-AR777/memory/MEMORY.md",
+      "accessCount": 1,
+      "lastAccessed": 1795758922339,
+      "type": "file"
+    },
+    {
+      "path": "scenarios/game/slot-gameplay.js",
+      "accessCount": 1,
+      "lastAccessed": 1795759061937,
+      "type": "file"
+    },
+    {
+      "path": "scenarios/game",
+      "accessCount": 1,
+      "lastAccessed": 1795759066082,
+      "type": "directory"
+    },
+    {
+      "path": "reports/vendor-batch/jdb/jdb_result.json",
+      "accessCount": 1,
+      "lastAccessed": 1795759398346,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bbe53eig7.output",
+      "accessCount": 1,
+      "lastAccessed": 1795759837797,
+      "type": "file"
+    },
+    {
+      "path": "tests/_probe-issue.test.js",
+      "accessCount": 1,
+      "lastAccessed": 1795760536115,
+      "type": "file"
+    },
+    {
+      "path": "src/core/ConcurrentRunner.js",
+      "accessCount": 1,
+      "lastAccessed": 1795760997036,
+      "type": "file"
+    },
+    {
+      "path": "src/concurrent.js",
+      "accessCount": 1,
+      "lastAccessed": 1795761029631,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bp2b7zikx.output",
+      "accessCount": 1,
+      "lastAccessed": 1795761207900,
+      "type": "file"
+    },
+    {
+      "path": "src/api/adminlogin.test.js",
+      "accessCount": 1,
+      "lastAccessed": 1795761233882,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/hooks.js",
+      "accessCount": 1,
+      "lastAccessed": 1795761433294,
+      "type": "file"
+    },
+    {
+      "path": "reports/vendor-batch/gamebox/screenshots/gamebox_1.png",
+      "accessCount": 1,
+      "lastAccessed": 1795761963537,
+      "type": "file"
+    },
+    {
+      "path": "reports/vendor-batch/playtech/screenshots/playtech_1.png",
+      "accessCount": 1,
+      "lastAccessed": 1795761994789,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bzxkm2sy9.output",
+      "accessCount": 1,
+      "lastAccessed": 1795762024551,
+      "type": "file"
+    },
+    {
+      "path": "src/core/TestCase.js",
+      "accessCount": 1,
+      "lastAccessed": 1795762691532,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/wensi/AppData/Local/Temp/claude/e66ca6d31ed11cd9/d53fda47-6d4d-4402-a900-c3c6cf59fc4f/tasks/bbzajmugq.output",
+      "accessCount": 1,
+      "lastAccessed": 1795763496221,
+      "type": "file"
+    },
+    {
+      "path": "tests/game-entry.test.js",
+      "accessCount": 1,
+      "lastAccessed": 1795782082429,
+      "type": "file"
+    },
+    {
+      "path": "reports/vendor-batch/bgaming/screenshots/bgaming_300.png",
+      "accessCount": 1,
+      "lastAccessed": 1795782138691,
+      "type": "file"
+    },
+    {
+      "path": "reports/vendor-batch/bgaming/screenshots/bgaming_274.png",
+      "accessCount": 1,
+      "lastAccessed": 1795782159273,
+      "type": "file"
+    },
+    {
+      "path": "reports/vendor-batch/bgaming/screenshots/bgaming_3.png",
+      "accessCount": 1,
+      "lastAccessed": 1795782159842,
+      "type": "file"
+    },
+    {
+      "path": "reports/vendor-batch/bgaming/screenshots/bgaming_23.png",
+      "accessCount": 1,
+      "lastAccessed": 1795782160294,
+      "type": "file"
+    },
+    {
+      "path": "_probe-relogin-regression.js",
+      "accessCount": 1,
+      "lastAccessed": 1795783215388,
+      "type": "file"
+    }
+  ],
   "userDirectives": []
 }
